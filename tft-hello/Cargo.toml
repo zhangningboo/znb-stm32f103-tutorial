@@ -1,0 +1,25 @@
+[package]
+name = "tft-hello"
+version = "0.1.0"
+edition = "2024"
+
+[profile.dev]
+opt-level = "s"
+
+[profile.release]
+opt-level = "z"
+lto = true
+debug = 2
+
+[dependencies]
+cortex-m = { version = "0.7", features = ["critical-section-single-core"] }
+cortex-m-rt = "0.7"
+embassy-executor = { version = "0.9.1", features = ["arch-cortex-m", "executor-thread"] }
+embassy-stm32 = { version = "0.5.0", features = ["stm32f103c8", "time-driver-any"] }
+embassy-time = "0.5.0"
+embedded-hal-bus = "0.3"
+embedded-hal = "1.0"
+embedded-graphics = "0.8"
+u8g2-fonts = "0.7.1"
+st7735-lcd = { version = "0.10", features = ["graphics"] }
+panic-halt = "1.0"
